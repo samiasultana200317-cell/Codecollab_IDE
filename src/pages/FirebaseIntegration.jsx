@@ -1,11 +1,4 @@
-import React from 'react';
-
-function FirebaseIntegration() {
-  return (
-    <div>
-      <h1>Firebase Integration Page</h1>
-    </div>
-  );import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './FirebaseIntegration.css';
 
@@ -195,9 +188,6 @@ function FirebaseIntegration() {
       </div>
     </div>
   );
-}
-
-export default FirebaseIntegration;
 }
 
 export default FirebaseIntegration;
