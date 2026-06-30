@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+.ds-page {
+  --bg: #0D1117;
+  --bg-elevated: #11161D;
+  --border: #21262D;
+  --text-primary: #E6EDF3;
+  --text-secondary: #8B949E;
+  --green: #7EE787;
+  --blue: #79C0FF;
+  --orange: #FFA657;
+
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  padding: 32px;
+}
+.ds-page * { box-sizing: border-box; }
+
+.ds-logo {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text-primary); text-decoration: none; margin-bottom: 40px;
+}
+.ds-bracket { color: var(--green); }
+.ds-dot { color: var(--green); }
+
+.ds-container { max-width: 640px; margin: 0 auto; }
+
+.ds-eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--orange); margin-bottom: 10px;
+}
+.ds-eyebrow::before { content: '// '; color: var(--text-secondary); }
+.ds-container h1 {
+  font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700; margin-bottom: 12px;
+}
+.ds-sub { color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 28px; }
+
+.ds-collections { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.ds-collection-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px;
+  padding: 18px 20px; transition: border-color .2s;
+}
+.ds-card-done { border-color: rgba(126,231,135,0.4); }
+.ds-collection-name {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; margin-bottom: 4px;
+}
+.ds-collection-icon { color: var(--blue); font-size: 13px; }
+.ds-collection-info p { font-size: 12.5px; color: var(--text-secondary); }
+
+.ds-create-btn {
+  flex-shrink: 0; background: transparent; border: 1px solid var(--border); color: var(--text-primary);
+  padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+  font-family: 'JetBrains Mono', monospace; white-space: nowrap;
+  transition: border-color .15s;
+}
+.ds-create-btn:hover:not(:disabled) { border-color: var(--green); }
+.ds-create-btn:disabled { cursor: not-allowed; opacity: 0.7; }
+.ds-btn-done { color: var(--green); border-color: var(--green); }
+
+.ds-card {
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px;
+  padding: 28px; margin-bottom: 24px;
+}
+.ds-card h2 { font-family: 'JetBrains Mono', monospace; font-size: 16px; margin-bottom: 10px; }
+.ds-card > p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; }
+
+.ds-code-block {
+  background: #0B0F14; border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+  color: var(--green); line-height: 1.7; overflow-x: auto; margin-bottom: 18px;
+  white-space: pre;
+}
+
+.ds-confirm-row {
+  display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-secondary);
+  cursor: pointer;
+}
+.ds-confirm-row input { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+
+.ds-footer-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.ds-back-btn {
+  color: var(--text-secondary); text-decoration: none; font-size: 13px;
+}
+.ds-back-btn:hover { color: var(--text-primary); }
+
+.ds-finish-btn {
+  background: var(--green); color: #0D1117; border: none; border-radius: 8px;
+  padding: 12px 22px; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none;
+}
+.ds-finish-btn:disabled { background: var(--border); color: var(--text-secondary); cursor: not-allowed; }
+
+@media (max-width: 700px) {
+  .ds-page { padding: 20px; }
+  .ds-collection-card { flex-direction: column; align-items: flex-start; }
+  .ds-create-btn { width: 100%; }
+  .ds-footer-row { flex-direction: column; align-items: stretch; }
+  .ds-finish-btn, .ds-back-btn { text-align: center; }
+}
