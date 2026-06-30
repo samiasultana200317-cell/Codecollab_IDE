@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+.db-page {
+  --bg: #0D1117;
+  --bg-elevated: #11161D;
+  --border: #21262D;
+  --text-primary: #E6EDF3;
+  --text-secondary: #8B949E;
+  --green: #7EE787;
+  --blue: #79C0FF;
+  --orange: #FFA657;
+  --pink: #F692CE;
+
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+}
+
+.db-page * { box-sizing: border-box; }
+
+/* SIDEBAR */
+.db-sidebar {
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  padding: 24px 16px;
+  position: sticky; top: 0; height: 100vh;
+}
+.db-logo {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16px;
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text-primary); text-decoration: none;
+  padding: 0 8px; margin-bottom: 32px;
+}
+.db-bracket { color: var(--green); }
+.db-dot { color: var(--green); }
+
+.db-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.db-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 8px;
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  transition: background .15s, color .15s;
+}
+.db-nav-item:hover { background: var(--bg-elevated); color: var(--text-primary); }
+.db-nav-item.db-active { background: rgba(126,231,135,0.1); color: var(--green); }
+.db-nav-icon { font-family: 'JetBrains Mono', monospace; font-size: 13px; width: 18px; text-align: center; }
+
+.db-sidebar-footer { border-top: 1px solid var(--border); padding-top: 16px; }
+.db-user-chip { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+.db-user-name { font-size: 13px; font-weight: 600; }
+.db-user-role { font-size: 11px; color: var(--text-secondary); }
+
+.db-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  color: #0D1117; flex-shrink: 0;
+}
+.db-avatar-green { background: var(--green); }
+.db-avatar-blue { background: var(--blue); }
+.db-avatar-orange { background: var(--orange); }
+
+/* MAIN */
+.db-main { padding: 40px 48px; max-width: 1280px; }
+.db-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 40px;
+}
+.db-eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--orange); margin-bottom: 8px;
+}
+.db-eyebrow::before { content: '// '; color: var(--text-secondary); }
+.db-header h1 {
+  font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; letter-spacing: -0.01em;
+}
+.db-new-btn {
+  background: var(--green); color: #0D1117; border: none; border-radius: 8px;
+  padding: 11px 20px; font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: opacity .15s;
+}
+.db-new-btn:hover { opacity: 0.9; }
+
+.db-content-grid {
+  display: grid; grid-template-columns: 1fr 300px; gap: 32px;
+}
+
+.db-section-title {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+}
+.db-section-title h2 { font-size: 16px; font-weight: 600; }
+.db-count {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-secondary);
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px;
+  padding: 1px 8px;
+}
+
+/* PROJECT GRID */
+.db-project-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+}
+.db-project-card {
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px;
+  padding: 22px; text-decoration: none; color: var(--text-primary);
+  transition: border-color .15s, transform .15s;
+  display: block;
+}
+.db-project-card:hover { border-color: var(--green); transform: translateY(-2px); }
+.db-project-tag {
+  display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  padding: 3px 8px; border-radius: 4px; margin-bottom: 14px; font-weight: 600;
+}
+.db-tag-green { background: rgba(126,231,135,0.12); color: var(--green); }
+.db-tag-blue { background: rgba(121,192,255,0.12); color: var(--blue); }
+.db-tag-orange { background: rgba(255,166,87,0.12); color: var(--orange); }
+.db-project-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 14px; }
+.db-project-meta {
+  display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary);
+}
+
+.db-project-create {
+  background: transparent; border: 1px dashed var(--border); border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; cursor: pointer; color: var(--text-secondary);
+  font-size: 13px; font-weight: 500; min-height: 130px;
+  transition: border-color .15s, color .15s;
+}
+.db-project-create:hover { border-color: var(--green); color: var(--green); }
+.db-plus { font-size: 24px; font-family: 'JetBrains Mono', monospace; }
+
+/* TEAM PANEL */
+.db-team-panel {
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px;
+  padding: 22px; height: fit-content;
+}
+.db-team-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+.db-team-row { display: flex; align-items: center; gap: 10px; }
+.db-team-info { flex: 1; min-width: 0; }
+.db-team-name { font-size: 13px; font-weight: 600; }
+.db-team-role { font-size: 11px; color: var(--text-secondary); }
+.db-status {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 2px 8px; border-radius: 10px;
+  text-transform: lowercase; flex-shrink: 0;
+}
+.db-status-online { background: rgba(126,231,135,0.12); color: var(--green); }
+.db-status-away { background: rgba(255,166,87,0.12); color: var(--orange); }
+
+.db-tip {
+  font-size: 12px; color: var(--text-secondary); line-height: 1.6;
+  border-top: 1px solid var(--border); padding-top: 16px;
+}
+.db-tip-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--blue);
+  display: block; margin-bottom: 6px; text-transform: uppercase;
+}
+
+@media (max-width: 1000px) {
+  .db-content-grid { grid-template-columns: 1fr; }
+  .db-project-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 800px) {
+  .db-page { grid-template-columns: 1fr; }
+  .db-sidebar {
+    position: static; height: auto; flex-direction: row; align-items: center;
+    border-right: none; border-bottom: 1px solid var(--border); padding: 16px;
+  }
+  .db-nav { flex-direction: row; flex: 0; }
+  .db-sidebar-footer { border-top: none; padding-top: 0; margin-left: auto; }
+  .db-main { padding: 24px; }
+  .db-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
