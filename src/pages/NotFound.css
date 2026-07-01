@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+.nf-page {
+  --bg: #0D1117; --bg-elevated: #11161D; --border: #21262D;
+  --text-primary: #E6EDF3; --text-secondary: #8B949E;
+  --green: #7EE787; --red: #FF7B72;
+  background: var(--bg); color: var(--text-primary);
+  font-family: 'Inter', sans-serif; min-height: 100vh;
+  padding: 32px; display: flex; flex-direction: column; align-items: center;
+}
+.nf-page * { box-sizing: border-box; }
+
+.nf-logo {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text-primary); text-decoration: none; align-self: flex-start; margin-bottom: 64px;
+}
+.nf-bracket, .nf-dot { color: var(--green); }
+
+.nf-container { max-width: 560px; width: 100%; text-align: center; }
+
+.nf-terminal {
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; margin-bottom: 36px; text-align: left;
+}
+.nf-terminal-titlebar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; border-bottom: 1px solid var(--border); background: #0B0F14;
+}
+.nf-dots { display: flex; gap: 6px; }
+.nf-dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.nf-dots span:nth-child(1) { background: #FF5F56; }
+.nf-dots span:nth-child(2) { background: #FFBD2E; }
+.nf-dots span:nth-child(3) { background: #27C93F; }
+.nf-filename { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-secondary); }
+.nf-terminal-body { padding: 20px 22px; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 2; }
+.nf-line { color: var(--text-primary); }
+.nf-prompt { color: var(--green); margin-right: 8px; }
+.nf-err { color: var(--red); }
+.nf-dim { color: var(--text-secondary); }
+.nf-blink { animation: nf-blink 1s steps(1) infinite; color: var(--green); }
+@keyframes nf-blink { 50% { opacity: 0; } }
+
+.nf-code {
+  font-family: 'JetBrains Mono', monospace; font-size: 80px; font-weight: 800;
+  color: var(--red); letter-spacing: -0.04em; margin-bottom: 8px; line-height: 1;
+}
+.nf-title {
+  font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700;
+  margin-bottom: 12px;
+}
+.nf-sub { color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 32px; }
+
+.nf-actions { display: flex; gap: 12px; justify-content: center; }
+.nf-btn-primary {
+  background: var(--green); color: #0D1117; text-decoration: none;
+  padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 700;
+}
+.nf-btn-secondary {
+  background: transparent; border: 1px solid var(--border); color: var(--text-primary);
+  text-decoration: none; padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 600;
+}
+.nf-btn-secondary:hover { border-color: var(--green); }
+
+@media (max-width: 600px) {
+  .nf-actions { flex-direction: column; }
+  .nf-code { font-size: 60px; }
+}

@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+.tc-page {
+  --bg: #0D1117; --bg-elevated: #11161D; --border: #21262D;
+  --text-primary: #E6EDF3; --text-secondary: #8B949E;
+  --green: #7EE787; --blue: #79C0FF; --orange: #FFA657;
+  background: var(--bg); color: var(--text-primary);
+  font-family: 'Inter', sans-serif; min-height: 100vh;
+}
+.tc-page * { box-sizing: border-box; }
+
+.tc-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 64px; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: rgba(13,17,23,0.9); backdrop-filter: blur(8px); z-index: 50;
+}
+.tc-logo {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text-primary); text-decoration: none;
+}
+.tc-bracket, .tc-dot { color: var(--green); }
+.tc-nav-cta { color: var(--green); text-decoration: none; font-size: 14px; font-weight: 600; }
+.tc-nav-cta:hover { text-decoration: underline; }
+
+.tc-container { max-width: 720px; margin: 0 auto; padding: 64px 32px; }
+.tc-eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--orange); margin-bottom: 12px;
+}
+.tc-eyebrow::before { content: '// '; color: var(--text-secondary); }
+.tc-container h1 {
+  font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 700; margin-bottom: 10px;
+}
+.tc-sub { color: var(--text-secondary); font-size: 14px; margin-bottom: 48px; }
+
+.tc-body { display: flex; flex-direction: column; gap: 0; }
+.tc-section {
+  padding: 24px 0; border-bottom: 1px solid var(--border);
+}
+.tc-section:last-child { border-bottom: none; }
+.tc-section h2 {
+  font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; margin-bottom: 10px; color: var(--text-primary);
+}
+.tc-section p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+.tc-footer-cta {
+  margin-top: 48px; text-align: center; border-top: 1px solid var(--border); padding-top: 40px;
+}
+.tc-footer-cta p { color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; }
+.tc-agree-btn {
+  display: inline-block; background: var(--green); color: #0D1117;
+  padding: 13px 28px; border-radius: 8px; font-size: 15px; font-weight: 700; text-decoration: none;
+}
+.tc-agree-btn:hover { opacity: 0.9; }
+
+@media (max-width: 700px) {
+  .tc-nav { padding: 16px 24px; }
+  .tc-container { padding: 40px 20px; }
+}

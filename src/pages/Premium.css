@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+.pm-page {
+  --bg: #0D1117; --bg-elevated: #11161D; --border: #21262D;
+  --text-primary: #E6EDF3; --text-secondary: #8B949E;
+  --green: #7EE787; --blue: #79C0FF; --orange: #FFA657;
+  background: var(--bg); color: var(--text-primary);
+  font-family: 'Inter', sans-serif; min-height: 100vh;
+}
+.pm-page * { box-sizing: border-box; }
+
+.pm-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 64px; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: rgba(13,17,23,0.85); backdrop-filter: blur(8px); z-index: 50;
+}
+.pm-logo {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text-primary); text-decoration: none;
+}
+.pm-bracket, .pm-dot { color: var(--green); }
+.pm-nav-links { display: flex; gap: 28px; }
+.pm-nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; }
+.pm-nav-links a:hover { color: var(--text-primary); }
+
+.pm-container { max-width: 1000px; margin: 0 auto; padding: 72px 32px; text-align: center; }
+.pm-eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--orange); margin-bottom: 12px;
+}
+.pm-eyebrow::before { content: '// '; color: var(--text-secondary); }
+.pm-container h1 {
+  font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700;
+  letter-spacing: -0.02em; margin-bottom: 14px;
+}
+.pm-sub { color: var(--text-secondary); font-size: 15px; line-height: 1.6; margin-bottom: 52px; }
+
+.pm-plans { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-bottom: 40px; }
+.pm-plan-card {
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px;
+  padding: 28px; text-align: left; display: flex; flex-direction: column;
+}
+.pm-plan-featured { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+
+.pm-plan-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+  padding: 3px 10px; border-radius: 10px; display: inline-block; margin-bottom: 16px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.pm-tag-green { background: rgba(126,231,135,0.12); color: var(--green); }
+.pm-tag-blue { background: rgba(121,192,255,0.12); color: var(--blue); }
+.pm-tag-orange { background: rgba(255,166,87,0.12); color: var(--orange); }
+
+.pm-plan-card h2 {
+  font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; margin-bottom: 8px;
+}
+.pm-price {
+  font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 800; margin-bottom: 24px;
+}
+.pm-period { font-size: 14px; font-weight: 400; color: var(--text-secondary); }
+
+.pm-features { list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1; margin-bottom: 28px; }
+.pm-features li { font-size: 13.5px; color: var(--text-secondary); display: flex; gap: 8px; align-items: flex-start; }
+.pm-check { color: var(--green); flex-shrink: 0; margin-top: 1px; }
+
+.pm-cta-btn {
+  width: 100%; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text-primary);
+  transition: opacity .15s, border-color .15s;
+}
+.pm-cta-btn:hover:not(:disabled) { border-color: var(--green); }
+.pm-btn-featured { background: var(--blue); border-color: var(--blue); color: #0D1117; }
+.pm-btn-featured:hover:not(:disabled) { opacity: 0.9; border-color: var(--blue); }
+.pm-btn-disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pm-note {
+  font-size: 13px; color: var(--text-secondary); background: var(--bg-elevated);
+  border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px;
+  text-align: left; line-height: 1.6;
+}
+.pm-note-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--orange);
+  text-transform: uppercase; display: block; margin-bottom: 4px;
+}
+
+@media (max-width: 800px) {
+  .pm-plans { grid-template-columns: 1fr; }
+  .pm-nav { padding: 16px 24px; }
+  .pm-container { padding: 48px 24px; }
+}
