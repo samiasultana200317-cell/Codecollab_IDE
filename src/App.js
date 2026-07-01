@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 
 import Welcome from './pages/Welcome';
 import Login from './pages/Login';
@@ -14,11 +14,19 @@ import Premium from './pages/Premium';
 import TermsAndConditions from './pages/TermsAndConditions';
 import NotFound from './pages/NotFound';
 
+import Navbar from './components/Navbar';
 import './App.css';
 
-function App() {
+// Pages that have their OWN sidebar (no top navbar needed)
+const SIDEBAR_PAGES = ['/dashboard', '/ide', '/settings'];
+
+function AppLayout() {
+  const location = useLocation();
+  const hasSidebar = SIDEBAR_PAGES.includes(location.pathname);
+
   return (
-    <Router>
+    <>
+      {!hasSidebar && <Navbar />}
       <Routes>
         <Route path="/" element={<Welcome />} />
         <Route path="/login" element={<Login />} />
@@ -33,6 +41,14 @@ function App() {
         <Route path="/premium" element={<Premium />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppLayout />
     </Router>
   );
 }

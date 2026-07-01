@@ -1,0 +1,13 @@
+.ce-wrapper {
+  width: 100%;
+  height: 100%;
+  background: #0D1117;
+  overflow: hidden;
+}
+
+/* Override Monaco default background to match our theme */
+.ce-wrapper .monaco-editor,
+.ce-wrapper .monaco-editor-background,
+.ce-wrapper .monaco-editor .margin {
+  background-color: #0D1117 !important;
+}

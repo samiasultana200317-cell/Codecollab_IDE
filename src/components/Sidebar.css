@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+.sb-sidebar {
+  --bg: #0D1117;
+  --bg-elevated: #11161D;
+  --border: #21262D;
+  --text-primary: #E6EDF3;
+  --text-secondary: #8B949E;
+  --green: #7EE787;
+
+  width: 240px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--bg);
+  font-family: 'Inter', sans-serif;
+  flex-shrink: 0;
+}
+
+.sb-sidebar * { box-sizing: border-box; }
+
+.sb-logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 0 8px;
+  margin-bottom: 32px;
+}
+.sb-bracket, .sb-dot { color: var(--green); }
+
+.sb-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.sb-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background .15s, color .15s;
+}
+.sb-nav-item:hover { background: var(--bg-elevated); color: var(--text-primary); }
+.sb-nav-item.sb-active { background: rgba(126,231,135,0.1); color: var(--green); }
+.sb-nav-icon {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  width: 18px;
+  text-align: center;
+}
+
+.sb-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sb-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+}
+.sb-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  color: #0D1117;
+  flex-shrink: 0;
+}
+.sb-user-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.sb-user-role { font-size: 11px; color: var(--text-secondary); }
+
+.sb-logout {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0 8px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.sb-logout:hover { color: #FF7B72; }
