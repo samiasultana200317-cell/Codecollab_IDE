@@ -23,3 +23,4 @@ yarn-debug.log*
 yarn-error.log*
 codecollab-backend/server/node_modules
 codecollab-backend/server/.env
+.env
